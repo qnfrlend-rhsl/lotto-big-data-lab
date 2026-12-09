@@ -13,16 +13,78 @@
 
 <body>
 
+    <div class="background-sparkles">
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+<span>✦</span>
+<span>✧</span>
+
+    <!-- 빛나는 별 추가 
+    <span class="glow-star">✨</span>
+    <span class="glow-star">⭐</span>
+    <span class="glow-star">✨</span>
+    <span class="glow-star">⭐</span>
+    <span class="glow-star">✨</span>
+    <span class="glow-star">⭐</span>
+    <span class="glow-star">✨</span>
+    <span class="glow-star">⭐</span>
+    <span class="glow-star">✨</span>
+    <span class="glow-star">⭐</span>
+    <span class="glow-star">✨</span>
+    <span class="glow-star">⭐</span>
+     -->
+</div>
+
     <!-- ===============================
          상단 로고 영역
     ================================ -->
     <header class="logo-header">
 
-        <img
-            src="images/lotto-logo.png"
-            alt="로또 빅데이터 연구소 로고"
-        >
-    </header>
+    <div class="lotto-decoration">
+        <span class="dec-ball yellow">7</span>
+        <span class="dec-ball blue">18</span>
+        <span class="dec-ball red">23</span>
+    </div>
+
+    <img
+        class="lotto-logo"
+        src="images/lotto-logo.png"
+        alt="로또 빅데이터 연구소 로고"
+    >
+
+    <div class="lotto-decoration">
+        <span class="dec-ball green">32</span>
+        <span class="dec-ball pink">41</span>
+        <span class="dec-ball yellow">45</span>
+    </div>
+
+</header>
 
   <p style="font-size: 7px; margin: 3px 0 2px; text-align: center;">
   <a href="privacy.html" style="color: #a7a5a5; text-decoration: underline;">
@@ -39,8 +101,9 @@
     ================================ -->
     <main class="container">
 
-        <h3>
-            1회부터 현재까지 통합 조합한 빅데이터 제공
+        <h3 class="main-title">
+        1회부터 현재까지 통합 조합한
+    <span style="color:#ffeb00;">빅데이터</span> 제공
         </h3>
 
 
@@ -57,59 +120,60 @@
         <!-- ===============================
              분석 메뉴
         ================================ -->
-<section class="menu">
+<section class="analysis-cards">
 
-    <!-- ===============================
-         최근 45회 분석
-    ================================ -->
+    <!-- 최근 45회 분석 -->
+    <div class="analysis-card recent-card">
+        <h3>📌 최근 45회 분석</h3>
 
-    <h3>📌 최근 45회 분석</h3>
+        <div class="analysis-buttons">
+            <button class="btn-blue" onclick="analyze45Average()">
+                📊 최근 45회 평균 번호
+            </button>
 
-    <button onclick="analyze45Average()">
-        📊 최근 45회 평균 번호
-    </button>
+            <button class="btn-orange" onclick="analyze45High()">
+                🔥 최근 45회 평균 이상
+            </button>
 
-    <button onclick="analyze45High()">
-        🔥 최근 45회 평균 이상
-    </button>
+            <button class="btn-green" onclick="analyze45Low()">
+                📉 최근 45회 평균 이하
+            </button>
+        </div>
+    </div>
 
-    <button onclick="analyze45Low()">
-        📉 최근 45회 평균 이하
-    </button>
-<br><br>
+    <!-- 전체 회차 분석 -->
+    <div class="analysis-card all-card">
+        <h3>📌 전체 회차 분석</h3>
 
-    <!-- ===============================
-         전체 회차 분석
-    ================================ -->
+        <div class="analysis-buttons">
+            <button class="btn-pink" onclick="analyzeAllAverageNumbers()">
+                📊 1회~현재 평균 번호
+            </button>
 
-    <h3>📌 전체 회차 분석</h3>
+            <button class="btn-purple" onclick="analyzeAllHigh()">
+                🔥 1회~현재 평균 이상
+            </button>
 
-    <button onclick="analyzeAllAverageNumbers()">
-        📊 1회~현재 평균 번호
-    </button>
+            <button class="btn-sky" onclick="analyzeAllLow()">
+                📉 1회~현재 평균 이하
+            </button>
+        </div>
+    </div>
 
-    <button onclick="analyzeAllHigh()">
-        🔥 1회~현재 평균 이상
-    </button>
+    <!-- 전체 통계 -->
+    <div class="analysis-card stats-card">
+        <h3>📌 전체 통계</h3>
 
-    <button onclick="analyzeAllLow()">
-        📉 1회~현재 평균 이하
-    </button>
-<br><br>
+        <div class="analysis-buttons">
+            <button class="btn-gold" onclick="analyzeAllHot()">
+                🔥 전체 최다 출현 번호
+            </button>
 
-    <!-- ===============================
-         전체 통계
-    ================================ -->
-
-    <h3>📌 전체 통계</h3>
-
-    <button onclick="analyzeAllHot()">
-        🔥 전체 최다 출현 번호
-    </button>
-
-    <button onclick="analyzeAllAverage()">
-        📈 전체 평균 출현 번호
-    </button>
+            <button class="btn-red" onclick="analyzeAllAverage()">
+                📈 전체 평균 출현 번호
+            </button>
+        </div>
+    </div>
 
 </section>
 

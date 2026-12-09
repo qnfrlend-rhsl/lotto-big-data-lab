@@ -1,6 +1,29 @@
 body {
     font-family: "Arial", "Malgun Gothic", sans-serif;
-    background:#eef3f8;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(0,180,255,0.35),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 45%,
+            rgba(0,100,255,0.25),
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #bfeaff 0%,
+            #eaf8ff 35%,
+            #fffbea 70%,
+            #fff1b8 100%
+        );
+
+    background-size:200% 200%;
+background-attachment:fixed;
+animation:backgroundNeonFlash 8s ease-in-out infinite;
+
     margin:0;
 }
 
@@ -17,18 +40,46 @@ h1 {
     margin-bottom:5px;
 }
 
-h3 {
-    color:#555;
-    margin-top:0;
+.menu h3 {
+    position:relative;
+    width:90%;
+    max-width:400px;
+    box-sizing:border-box;
+    padding:14px 15px;
+    margin:20px 0 12px;
+    border-radius:18px;
+    background:linear-gradient(
+    135deg,
+    #fff3c4 0%,
+    #ffdf82 50%,
+    #fff0bd 100%
+    );
+    color:#1765a8;
+    font-size:19px;
+    font-weight:900;
+    border:2px solid #f4d36b;
+    box-shadow:
+        0 5px 12px rgba(180,140,30,0.16),
+        inset 0 2px 5px rgba(255,255,255,0.95);
+    text-shadow:0 1px 1px rgba(255,255,255,0.9);
 }
 /* 데이터 정보 */
 
 #info {
-    background:white;
-    padding:15px;
-    border-radius:15px;
+    background:linear-gradient(
+        135deg,
+        #ffffff,
+        #e5f6ff
+    );
+    padding:18px;
+    border:2px solid #b9e5ff;
+    border-radius:20px;
     margin:20px 0;
-    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+    color:#1765a8;
+    font-weight:bold;
+    box-shadow:
+        0 5px 12px rgba(50,130,200,0.15),
+        inset 0 2px 5px white;
 }
 /* 버튼 영역 */
 
@@ -36,41 +87,135 @@ h3 {
     display:flex;
     flex-direction:column;
     align-items:center;
+    padding:18px 12px;
+    margin:20px 0;
+    background:rgba(255,255,255,0.65);
+    border:2px solid #c8e8ff;
+    border-radius:25px;
+    box-shadow:
+        0 5px 15px rgba(50,130,200,0.15),
+        inset 0 2px 5px rgba(255,255,255,0.9);
 }
 
+
 .menu button {
+    position:relative;
+    overflow:hidden;
     width:90%;
     max-width:400px;
-    padding:16px;
+    padding:18px 17px;
     margin:8px;
-    font-size:16px;
-    font-weight:bold;
-    border:none;
-    border-radius:12px;
-    background:#1976d2;
+    font-size:17px;
+    font-weight:900;
+    border:2px solid rgba(255,245,210,0.95);
+    border-radius:22px;
     color:white;
+    text-shadow:0 1px 2px rgba(0,0,0,0.22);
+    filter:saturate(1.08);
     cursor:pointer;
-    transition:0.2s;
+    box-shadow:
+    0 5px 0 rgba(0,0,0,0.15),
+    0 9px 18px rgba(0,80,160,0.20),
+    inset 0 3px 7px rgba(255,255,255,0.65),
+    inset 0 -2px 4px rgba(0,50,120,0.10);
+    transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* 버튼 위로 지나가는 빛 */
+.menu button::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:75%;
+    height:100%;
+    background:linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.60),
+        transparent
+    );
+    transform:skewX(-25deg);
+    animation:buttonShine 5s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes buttonShine {
+    0%, 65% { left:-120%; }
+    100% { left:150%; }
 }
 
 .menu button:hover {
-    background:#0d47a1;
-    transform:scale(1.03);
+    transform:translateY(-3px);
+    filter:brightness(1.08);
+    box-shadow:
+        0 7px 0 #064d9c,
+        0 12px 18px rgba(0,80,160,0.25),
+        inset 0 3px 5px rgba(255,255,255,0.5);
 }
+
+.menu button:active {
+    transform:translateY(4px) scale(0.98);
+    box-shadow:
+        0 1px 0 rgba(0,0,0,0.15),
+        inset 0 2px 5px rgba(0,0,0,0.15);
+    filter:brightness(0.96);
+}
+
 /* 결과 영역 */
 #result {
-    margin-top:30px;
-    padding:25px;
-    background:white;
-    border-radius:15px;
+    position:relative;
+    margin-top:28px;
+    padding:30px 22px;
+    background:linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #f2faff 55%,
+        #fff9e8 100%
+    );
+    border:3px solid #e3f3ff;
+    border-radius:30px;
     min-height:180px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.12);
+    box-shadow:
+    0 10px 26px rgba(45,110,170,0.13),
+    0 0 0 2px #c9e9ff,
+    inset 0 3px 8px rgba(255,255,255,0.95);
+    color:#244b70;
     font-size:18px;
 }
 
-.logo-header{
+.logo-header {
+    position:relative;
     text-align:center;
-    margin-top:20px;
+    margin:30px auto 25px;
+    width:90%;
+    max-width:800px;
+    padding:28px 15px;
+    box-sizing:border-box;
+
+    /* 투명한 네온 블루 유리 */
+    background:linear-gradient(
+        135deg,
+        rgba(10,45,100,0.72),
+        rgba(0,150,255,0.22),
+        rgba(5,25,75,0.78)
+    );
+
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+
+    border:2px solid rgba(100,220,255,0.9);
+    border-radius:28px;
+
+    box-shadow:
+        0 0 8px rgba(0,200,255,0.9),
+        0 0 22px rgba(0,150,255,0.65),
+        0 0 45px rgba(0,100,255,0.35),
+        inset 0 0 18px rgba(100,220,255,0.22),
+        inset 0 2px 8px rgba(255,255,255,0.35);
 }
 
 .lotto-logo{
@@ -78,26 +223,44 @@ h3 {
     height:auto;
 }
 
-.lotto-ball{
+.lotto-ball {
     display:inline-flex;
     justify-content:center;
     align-items:center;
 
-    width:36px;
-    height:36px;
+    width:40px;
+    height:40px;
 
     border-radius:50%;
 
-    background:#f5c400;
+    background:radial-gradient(
+        circle at 30% 25%,
+        #fff9b0 0%,
+        #ffe34d 25%,
+        #f5b800 65%,
+        #d98b00 100%
+    );
+
     color:white;
+    font-weight:900;
+    font-size:15px;
 
-    font-weight:bold;
-    font-size:12px;
+    margin:3px;
+    border:2px solid rgba(255,255,255,0.9);
 
-    margin:1px;
+    text-shadow:
+        0 1px 2px rgba(100,60,0,0.5);
 
     box-shadow:
-    0 3px 6px rgba(0,0,0,0.3);
+        0 4px 7px rgba(0,0,0,0.22),
+        inset 0 3px 5px rgba(255,255,255,0.85),
+        inset 0 -3px 5px rgba(150,80,0,0.2);
+
+    transition:transform 0.2s ease;
+}
+
+.lotto-ball:hover {
+    transform:translateY(-3px) scale(1.1);
 }
 
 .ball-yellow{
@@ -251,4 +414,1158 @@ h3 {
         font-size:14px;
     }
 
+}
+
+.analysis-buttons button.btn-blue {
+    background:linear-gradient(
+        180deg,
+        #55baff 0%,
+        #1684e8 55%,
+        #0862c4 100%
+    );
+    box-shadow:
+    0 5px 0 #07549f,
+    0 9px 16px rgba(0,80,160,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.55);
+}
+
+.analysis-buttons button.btn-orange{
+    background:linear-gradient(
+        180deg,
+        #ffbd59 0%,
+        #ff8c24 55%,
+        #e96812 100%
+    );
+    box-shadow:
+    0 5px 0 #c45109,
+    0 9px 16px rgba(220,100,0,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.6);
+}
+
+.analysis-buttons button.btn-green {
+    background:linear-gradient(
+        180deg,
+        #72e68a 0%,
+        #2dbb61 55%,
+        #168b43 100%
+    );
+    box-shadow:
+    0 5px 0 #117438,
+    0 9px 16px rgba(0,140,60,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.6);
+}
+
+.analysis-buttons button.btn-pink{
+        background:linear-gradient(
+        180deg,
+        #55baff 0%,
+        #1684e8 55%,
+        #0862c4 100%
+    );
+    box-shadow:
+    0 5px 0 #07549f,
+    0 9px 16px rgba(0,80,160,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.55);
+}
+
+.analysis-buttons button.btn-purple {
+    background:linear-gradient(
+        180deg,
+        #ffbd59 0%,
+        #ff8c24 55%,
+        #e96812 100%
+    );
+    box-shadow:
+    0 5px 0 #c45109,
+    0 9px 16px rgba(220,100,0,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.6);
+}
+
+.analysis-buttons button.btn-sky {
+    background:linear-gradient(
+        180deg,
+        #72e68a 0%,
+        #2dbb61 55%,
+        #168b43 100%
+    );
+    box-shadow:
+    0 5px 0 #117438,
+    0 9px 16px rgba(0,140,60,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.6);
+}
+
+.analysis-buttons button.btn-gold {
+    background:linear-gradient(
+        180deg,
+        #ff8585 0%,
+        #f04444 55%,
+        #c91e1e 100%
+    );
+    box-shadow:
+    0 5px 0 #a21b1b,
+    0 9px 16px rgba(200,30,30,0.28),
+    inset 0 3px 6px rgba(255,255,255,0.6);
+}
+
+.analysis-buttons button.btn-red {
+    background:linear-gradient(
+        180deg,
+        #72e68a 0%,
+        #2dbb61 55%,
+        #168b43 100%
+    );
+    box-shadow:
+    0 5px 0 #117438,
+    0 9px 16px rgba(0,140,60,0.25),
+    inset 0 3px 6px rgba(255,255,255,0.6);
+}
+
+.lotto-logo {
+    width:220px;
+    max-width:85%;
+    height:auto;
+
+    filter:
+        drop-shadow(0 8px 8px rgba(0,0,0,0.25))
+        drop-shadow(0 0 15px rgba(0,200,255,0.9));
+
+    transform-origin:center center;
+
+    animation:
+    logoFloatDance 6s ease-in-out infinite,
+    logoNeonPulse 3s ease-in-out infinite;
+
+    will-change:transform, filter;
+}
+
+.lotto-logo:hover {
+    transform:scale(1.06);
+    filter:
+        drop-shadow(0 7px 8px rgba(0,0,0,0.22))
+        drop-shadow(0 0 16px rgba(255,215,80,0.9));
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 5px 5px rgba(0,0,0,0.18))
+            drop-shadow(0 0 7px rgba(255,255,255,0.7));
+    }
+    50% {
+        filter:
+            drop-shadow(0 5px 7px rgba(0,0,0,0.18))
+            drop-shadow(0 0 15px rgba(255,220,100,0.95));
+    }
+}
+
+.lotto-decoration {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin:8px 0;
+}
+
+.dec-ball {
+    width:38px;
+    height:38px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    color:white;
+    font-size:14px;
+    font-weight:900;
+    border:2px solid white;
+    box-shadow:
+        0 4px 7px rgba(0,0,0,0.2),
+        inset 0 3px 5px rgba(255,255,255,0.5);
+}
+
+.dec-ball.yellow {
+    background:linear-gradient(#ffe879,#e9a900);
+}
+
+.dec-ball.blue {
+    background:linear-gradient(#72caff,#0875d1);
+}
+
+.dec-ball.red {
+    background:linear-gradient(#ff9999,#dc2929);
+}
+
+.dec-ball.green {
+    background:linear-gradient(#8aeba0,#159b4a);
+}
+
+.dec-ball.pink {
+    background:linear-gradient(#ffb5df,#e94b9e);
+}
+
+.main-title {
+    color:white;
+    font-size:16px;
+    font-weight:900;
+    line-height:1.6;
+    padding:7px 12px;
+    margin:18px 0;
+
+    background:linear-gradient(
+        135deg,
+        #1688f5,
+        #0752b8
+    );
+
+    border:3px solid white;
+    border-radius:24px;
+
+    box-shadow:
+        0 6px 16px rgba(0,50,130,0.35),
+        inset 0 2px 8px rgba(255,255,255,0.25);
+
+    text-shadow:
+        -2px -2px 0 #00336b,
+         2px -2px 0 #00336b,
+        -2px  2px 0 #00336b,
+         2px  2px 0 #00336b,
+         0 3px 5px rgba(0,0,0,0.4);
+}
+
+@media (max-width:480px) {
+
+    .container {
+        width:94%;
+        margin:18px auto;
+    }
+
+    .logo-header {
+        width:94%;
+        padding:10px 0;
+    }
+
+    .lotto-logo {
+        width:190px;
+    }
+
+    .dec-ball {
+        width:32px;
+        height:32px;
+        font-size:12px;
+    }
+
+    .menu {
+        padding:12px 6px;
+    }
+
+    .menu h3 {
+        font-size:17px;
+    }
+
+    .menu button {
+        width:94%;
+        padding:15px 10px;
+        font-size:15px;
+    }
+
+    .main-title {
+        font-size:17px;
+    }
+
+    #result {
+        padding:18px 12px;
+        font-size:16px;
+    }
+}
+
+
+/* 로또공 둥실둥실 움직임 */
+.dec-ball {
+    animation: lottoBallFloat 2.8s ease-in-out infinite;
+}
+
+/* 로또공마다 움직이는 시간 차이 */
+.lotto-decoration .dec-ball:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.lotto-decoration .dec-ball:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+/* 위아래로 살짝 움직이는 효과 */
+@keyframes lottoBallFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(8deg);
+    }
+}
+
+/* 배경 반짝임 장식 */
+.background-sparkles {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.background-sparkles span {
+    position:absolute;
+    color:#ffffff;
+    font-size:50px;
+    opacity:0.8;
+    text-shadow:
+        0 0 7px #ffffff,
+        0 0 16px #ffd966,
+        0 0 25px #ffffff;
+    animation:sparkleFloat 3s ease-in-out infinite;
+}
+
+/* 별 30개 화면 전체 배치 */
+.background-sparkles span:nth-child(1)  { top:12%; left:8%; }
+.background-sparkles span:nth-child(2)  { top:25%; left:88%; animation-delay:1s; }
+.background-sparkles span:nth-child(3)  { top:48%; left:5%; animation-delay:2s; }
+.background-sparkles span:nth-child(4)  { top:65%; left:92%; animation-delay:0.5s; }
+.background-sparkles span:nth-child(5)  { top:82%; left:15%; animation-delay:1.5s; }
+.background-sparkles span:nth-child(6)  { top:38%; left:78%; animation-delay:2.5s; }
+.background-sparkles span:nth-child(7)  { top:90%; left:75%; animation-delay:0.8s; }
+.background-sparkles span:nth-child(8)  { top:15%; left:55%; animation-delay:1.8s; }
+.background-sparkles span:nth-child(9)  { top:35%; left:18%; animation-delay:0.7s; }
+.background-sparkles span:nth-child(10) { top:55%; left:85%; animation-delay:1.2s; }
+.background-sparkles span:nth-child(11) { top:75%; left:45%; animation-delay:0.3s; }
+.background-sparkles span:nth-child(12) { top:8%; left:72%; animation-delay:2.1s; }
+.background-sparkles span:nth-child(13) { top:28%; left:38%; animation-delay:1.7s; }
+.background-sparkles span:nth-child(14) { top:60%; left:30%; animation-delay:0.9s; }
+.background-sparkles span:nth-child(15) { top:88%; left:58%; animation-delay:2.4s; }
+.background-sparkles span:nth-child(16) { top:18%; left:95%; animation-delay:1.4s; }
+.background-sparkles span:nth-child(17) { top:42%; left:52%; animation-delay:0.4s; }
+.background-sparkles span:nth-child(18) { top:72%; left:5%; animation-delay:2.6s; }
+.background-sparkles span:nth-child(19) { top:95%; left:28%; animation-delay:1.9s; }
+.background-sparkles span:nth-child(20) { top:5%; left:42%; animation-delay:0.6s; }
+.background-sparkles span:nth-child(21) { top:32%; left:92%; animation-delay:1.6s; }
+.background-sparkles span:nth-child(22) { top:52%; left:65%; animation-delay:2.3s; }
+.background-sparkles span:nth-child(23) { top:78%; left:88%; animation-delay:0.2s; }
+.background-sparkles span:nth-child(24) { top:22%; left:12%; animation-delay:2.8s; }
+.background-sparkles span:nth-child(25) { top:68%; left:68%; animation-delay:1.1s; }
+.background-sparkles span:nth-child(26) { top:92%; left:48%; animation-delay:0.8s; }
+.background-sparkles span:nth-child(27) { top:45%; left:25%; animation-delay:2.5s; }
+.background-sparkles span:nth-child(28) { top:14%; left:32%; animation-delay:1.3s; }
+.background-sparkles span:nth-child(29) { top:84%; left:95%; animation-delay:0.5s; }
+.background-sparkles span:nth-child(30) { top:58%; left:42%; animation-delay:2.7s; }
+
+@keyframes sparkleFloat {
+    0%, 100% {
+        opacity:0.25;
+        transform:scale(0.7) rotate(0deg);
+    }
+    50% {
+        opacity:0.95;
+        transform:scale(1.3) rotate(45deg);
+    }
+}
+
+
+/* =================================
+   로또 번호별 입체 색상 디자인
+================================= */
+
+/* 1~10번 : 노란색 */
+.lotto-ball.ball-yellow {
+    background:radial-gradient(
+        circle at 30% 25%,
+        #fff9b0 0%,
+        #ffe34d 25%,
+        #f5b800 65%,
+        #d98b00 100%
+    );
+}
+
+/* 11~20번 : 파란색 */
+.lotto-ball.ball-blue {
+    background:radial-gradient(
+        circle at 30% 25%,
+        #c9f1ff 0%,
+        #55c8ff 30%,
+        #1684e8 70%,
+        #0753a8 100%
+    );
+}
+
+/* 21~30번 : 빨간색 */
+.lotto-ball.ball-red {
+    background:radial-gradient(
+        circle at 30% 25%,
+        #ffc9c9 0%,
+        #ff7777 30%,
+        #ed3030 70%,
+        #a80000 100%
+    );
+}
+
+/* 31~40번 : 회색 */
+.lotto-ball.ball-gray {
+    background:radial-gradient(
+        circle at 30% 25%,
+        #ffffff 0%,
+        #d9dfe5 30%,
+        #929eaa 70%,
+        #59636e 100%
+    );
+}
+
+/* 41~45번 : 초록색 */
+.lotto-ball.ball-green {
+    background:radial-gradient(
+        circle at 30% 25%,
+        #d5ffd5 0%,
+        #79e879 30%,
+        #27b84b 70%,
+        #08752b 100%
+    );
+}
+
+
+/* =================================
+   추천 번호 5세트 디자인
+================================= */
+
+#recommendResult {
+    margin-top:18px;
+    padding:20px 12px;
+    background:linear-gradient(
+        145deg,
+        #fffdf2 0%,
+        #ffffff 50%,
+        #eaf7ff 100%
+    );
+    border:2px solid #f3d77b;
+    border-radius:22px;
+    box-shadow:
+        0 5px 15px rgba(80,120,160,0.13),
+        inset 0 2px 5px rgba(255,255,255,0.95);
+    line-height:2.5;
+    text-align:center;
+}
+
+/* 추천 번호 공 간격 */
+#recommendResult .lotto-ball {
+    margin:4px;
+    vertical-align:middle;
+}
+
+/* 추천 번호 등장 애니메이션 */
+#recommendResult .lotto-ball {
+    animation: lottoBallPop 0.55s ease-out both;
+}
+
+#recommendResult .lotto-ball:nth-child(2) {
+    animation-delay:0.08s;
+}
+#recommendResult .lotto-ball:nth-child(3) {
+    animation-delay:0.16s;
+}
+#recommendResult .lotto-ball:nth-child(4) {
+    animation-delay:0.24s;
+}
+#recommendResult .lotto-ball:nth-child(5) {
+    animation-delay:0.32s;
+}
+#recommendResult .lotto-ball:nth-child(6) {
+    animation-delay:0.40s;
+}
+
+@keyframes lottoBallPop {
+    0% {
+        opacity:0;
+        transform:translateY(12px) scale(0.65);
+    }
+    70% {
+        opacity:1;
+        transform:translateY(-4px) scale(1.12);
+    }
+    100% {
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+
+/* =================================
+   추천 번호 세트별 카드 디자인
+================================= */
+
+#recommendResult .recommend-set {
+    display:block;
+    margin:14px 0;
+    padding:15px 8px;
+    background:linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #fff9e8 55%,
+        #edf8ff 100%
+    );
+    border:2px solid #f2d47a;
+    border-radius:18px;
+    box-shadow:
+        0 4px 10px rgba(60,110,160,0.13),
+        inset 0 2px 5px rgba(255,255,255,0.95);
+    text-align:center;
+}
+
+#recommendResult .recommend-set-title {
+    margin-bottom:12px;
+    color:#1765a8;
+    font-size:16px;
+    font-weight:900;
+    text-shadow:0 1px 2px rgba(255,255,255,0.9);
+}
+
+
+/* 추천 세트 카드 마우스 효과 */
+#recommendResult .recommend-set {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#recommendResult .recommend-set:hover {
+    transform:translateY(-5px);
+    border-color:#f0bd36;
+    box-shadow:
+        0 9px 18px rgba(60,110,160,0.2),
+        inset 0 2px 5px rgba(255,255,255,0.95);
+}
+
+
+/* 추천 세트 제목 금색 배지 */
+#recommendResult .recommend-set-title {
+    display:inline-block;
+    min-width:65px;
+    padding:6px 16px;
+    margin-bottom:14px;
+    border-radius:20px;
+    background:linear-gradient(
+        135deg,
+        #fff3b0 0%,
+        #ffd45c 55%,
+        #f2b72b 100%
+    );
+    border:1px solid #e8b83e;
+    color:#704500;
+    font-size:15px;
+    font-weight:900;
+    box-shadow:
+        0 3px 6px rgba(150,100,0,0.18),
+        inset 0 2px 4px rgba(255,255,255,0.8);
+}
+
+
+/* 추천 번호 공 반짝임 효과 */
+#recommendResult .lotto-ball {
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+#recommendResult .lotto-ball::after {
+    content:"";
+    position:absolute;
+    top:-50%;
+    left:-80%;
+    width:45%;
+    height:200%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.75),
+        transparent
+    );
+    transform:rotate(25deg);
+    animation:lottoBallShine 4s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes lottoBallShine {
+    0%, 65% {
+        left:-80%;
+    }
+    100% {
+        left:140%;
+    }
+}
+
+
+/* 추천 번호 카드 은은한 빛 효과 */
+#recommendResult .recommend-set {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#recommendResult .recommend-set:hover {
+    border-color:#f5c84c;
+    box-shadow:
+        0 0 0 3px rgba(255,215,90,0.18),
+        0 9px 20px rgba(60,110,160,0.2),
+        inset 0 2px 5px rgba(255,255,255,0.95);
+}
+
+
+/* 추천 세트 카드 등장 효과 */
+#recommendResult .recommend-set {
+    animation: recommendCardShow 0.6s ease-out backwards;
+}
+
+#recommendResult .recommend-set:nth-child(2) {
+    animation-delay:0.1s;
+}
+
+#recommendResult .recommend-set:nth-child(3) {
+    animation-delay:0.2s;
+}
+
+#recommendResult .recommend-set:nth-child(4) {
+    animation-delay:0.3s;
+}
+
+#recommendResult .recommend-set:nth-child(5) {
+    animation-delay:0.4s;
+}
+
+@keyframes recommendCardShow {
+    from {
+        opacity:0;
+        transform:translateY(15px) scale(0.97);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* 분석 결과 제목 디자인 */
+#result h3 {
+    padding:12px 10px;
+    margin:18px 0 14px;
+    border-radius:15px;
+
+    background:linear-gradient(
+        135deg,
+        #fff8d8 0%,
+        #ffe7a0 50%,
+        #fff4cc 100%
+    );
+
+    border:1px solid #e9bd52;
+    color:#1765a8;
+    font-size:18px;
+    font-weight:900;
+    text-align:center;
+    letter-spacing:0.5px;
+
+    text-shadow:0 1px 2px rgba(255,255,255,0.75);
+
+    box-shadow:
+    0 5px 12px rgba(170,130,30,0.16),
+    inset 0 2px 5px rgba(255,255,255,0.95),
+    inset 0 -2px 4px rgba(220,170,50,0.08);
+}
+
+/* 추천 번호 카드 안의 번호 정렬 */
+.recommend-set {
+    text-align: center;
+}
+
+/* 추천 번호 공 사이 간격 */
+.recommend-set .lotto-ball {
+    margin: 5px 4px;
+}
+
+/* 추천 번호 카드 테두리 강조 */
+.recommend-set {
+    border: 1px solid rgba(240, 190, 70, 0.65);
+}
+
+/* 마우스를 올리면 금빛 테두리 강조 */
+.recommend-set:hover {
+    border-color: #f0bd42;
+}
+
+/* 추천 번호 카드 등장 속도 조정 */
+.recommend-set {
+    animation-duration: 0.8s;
+}
+
+/* 추천 번호 카드 제목 입체감 */
+.recommend-set-title {
+    text-shadow: 0 1px 1px rgba(120, 80, 0, 0.2);
+    letter-spacing: 0.3px;
+}
+
+/* 추천 번호 카드 깊이감 */
+.recommend-set {
+    box-shadow:
+        0 5px 12px rgba(40, 90, 140, 0.10),
+        0 2px 4px rgba(180, 140, 40, 0.08),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* 추천 번호 카드 모서리 부드럽게 */
+.recommend-set {
+    border-radius: 18px;
+}
+
+/* 추천 번호 카드 안쪽 여백 */
+.recommend-set {
+    padding: 14px 10px;
+    box-sizing: border-box;
+}
+
+/* 카드 제목과 번호 공 사이 간격 */
+.recommend-set-title {
+    margin-bottom: 12px;
+}
+
+/* 추천 번호 카드 배경 은은한 빛 */
+.recommend-set {
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #fffdf5 55%,
+        #fff8e8 100%
+    );
+}
+
+/* 번호 공에 마우스를 올리면 살짝 확대 */
+.recommend-set .lotto-ball:hover {
+    transform: translateY(-4px) scale(1.12);
+    z-index: 2;
+    box-shadow:
+        0 7px 14px rgba(0, 0, 0, 0.24),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+/* 번호 공 확대 애니메이션 부드럽게 */
+.recommend-set .lotto-ball {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* 마우스를 올리면 번호 공 반짝임 */
+.recommend-set .lotto-ball:hover::after {
+    opacity: 0.9;
+    animation: lottoBallShine 0.6s ease-in-out;
+}
+
+/* 번호 공 클릭 시 눌림 효과 */
+.recommend-set .lotto-ball:active {
+    transform: translateY(0) scale(0.94);
+    transition: transform 0.1s ease;
+}
+
+/* 추천 카드 순차 등장 */
+.recommend-set:nth-child(1) {
+    animation-delay: 0s;
+}
+.recommend-set:nth-child(2) {
+    animation-delay: 0.12s;
+}
+.recommend-set:nth-child(3) {
+    animation-delay: 0.24s;
+}
+.recommend-set:nth-child(4) {
+    animation-delay: 0.36s;
+}
+.recommend-set:nth-child(5) {
+    animation-delay: 0.48s;
+}
+
+/* 추천 카드 등장 움직임 부드럽게 */
+@keyframes recommendCardShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 분석 결과 제목 마우스 반응 */
+#result h3 {
+    transition:
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#result h3:hover {
+    filter: brightness(1.04);
+    box-shadow:
+        0 6px 14px rgba(170,130,30,0.18),
+        inset 0 2px 5px rgba(255,255,255,0.95);
+}
+
+/* 메뉴 버튼 마우스 오버 광택 */
+.menu button:hover {
+    transform:translateY(-4px) scale(1.02);
+    filter:brightness(1.13) saturate(1.15);
+    box-shadow:
+        0 7px 0 rgba(0,0,0,0.10),
+        0 15px 26px rgba(0,80,160,0.30),
+        inset 0 4px 9px rgba(255,255,255,0.8);
+}
+
+/* 분석 메뉴 전체 */
+.analysis-cards {
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    margin:25px 0;
+}
+
+/* 각각의 분석 박스 */
+.analysis-card {
+    padding:18px 14px;
+    border-radius:25px;
+    border:3px solid white;
+    box-shadow:
+        0 7px 18px rgba(0,0,0,0.12),
+        inset 0 2px 5px rgba(255,255,255,0.8);
+}
+
+/* 최근 45회 분석 */
+.recent-card {
+    background:linear-gradient(135deg,#e4f4ff,#c5e5ff);
+    border-color:#ffffff;
+}
+
+/* 전체 회차 분석 */
+.all-card {
+    background:linear-gradient(135deg,#e4f4ff,#c5e5ff);
+    border-color:#ffffff;
+}
+
+/* 전체 통계 */
+.stats-card {
+    background:linear-gradient(135deg,#e4f4ff,#c5e5ff);
+    border-color:#ffffff;
+}
+
+/* 메뉴 버튼 가로 배치 */
+.analysis-buttons {
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:stretch;
+    gap:12px;
+    flex-wrap:nowrap;
+}
+
+/* 가로 배치된 버튼 */
+.analysis-buttons button {
+    flex:1;
+    min-width:0;
+    width:auto;
+    max-width:none;
+    margin:5px 0;
+    padding:16px 8px;
+    font-size:14px;
+    line-height:1.5;
+    white-space:normal;
+
+    border:2px solid rgba(255,255,255,0.9);
+    border-radius:18px;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,0.16),
+        0 8px 13px rgba(0,0,0,0.18),
+        inset 0 3px 7px rgba(255,255,255,0.55);
+
+    font-weight:900;
+    color:white;
+    text-shadow:0 1px 3px rgba(0,0,0,0.35);
+}
+
+/* 분석 박스 제목 */
+.analysis-card h3 {
+    display:inline-block;
+    margin:0 0 16px 0;
+    padding:9px 18px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ffffff,#f4f8ff);
+    color:#18528c;
+    font-size:17px;
+    font-weight:900;
+    border:2px solid rgba(255,255,255,0.95);
+    box-shadow:
+        0 3px 8px rgba(0,60,120,0.12),
+        inset 0 2px 4px white;
+}
+
+/* 모바일 화면 대응 */
+@media (max-width:600px) {
+    .analysis-card {
+        padding:14px 8px;
+    }
+
+    .analysis-buttons {
+        gap:7px;
+    }
+
+    .analysis-buttons button {
+        padding:12px 5px;
+        font-size:12px;
+        border-radius:15px;
+    }
+
+    .analysis-card h3 {
+        font-size:15px;
+        padding:8px 13px;
+    }
+}
+
+/* 새로 추가한 빛나는 별 */
+.background-sparkles .glow-star {
+    position:absolute;
+    font-size:30px;
+    opacity:0;
+    animation:glowStarTwinkle 3s ease-in-out infinite;
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 16px #ffe680,
+        0 0 28px #ffcc33;
+}
+
+/* 별마다 위치와 크기, 반짝임 시간 다르게 */
+.background-sparkles .glow-star:nth-child(9) {
+    top:10%;
+    left:25%;
+    font-size:34px;
+    animation-delay:0.2s;
+}
+
+.background-sparkles .glow-star:nth-child(10) {
+    top:30%;
+    left:65%;
+    font-size:25px;
+    animation-delay:1.1s;
+}
+
+.background-sparkles .glow-star:nth-child(11) {
+    top:55%;
+    left:20%;
+    font-size:38px;
+    animation-delay:0.7s;
+}
+
+.background-sparkles .glow-star:nth-child(12) {
+    top:75%;
+    left:80%;
+    font-size:28px;
+    animation-delay:1.8s;
+}
+
+.background-sparkles .glow-star:nth-child(13) {
+    top:18%;
+    left:75%;
+    font-size:32px;
+    animation-delay:2.2s;
+}
+
+.background-sparkles .glow-star:nth-child(14) {
+    top:45%;
+    left:90%;
+    font-size:24px;
+    animation-delay:0.5s;
+}
+
+.background-sparkles .glow-star:nth-child(15) {
+    top:88%;
+    left:35%;
+    font-size:36px;
+    animation-delay:1.5s;
+}
+
+.background-sparkles .glow-star:nth-child(16) {
+    top:68%;
+    left:8%;
+    font-size:27px;
+    animation-delay:2.5s;
+}
+
+.background-sparkles .glow-star:nth-child(17) {
+    top:38%;
+    left:42%;
+    font-size:33px;
+    animation-delay:0.9s;
+}
+
+.background-sparkles .glow-star:nth-child(18) {
+    top:8%;
+    left:90%;
+    font-size:26px;
+    animation-delay:1.9s;
+}
+
+.background-sparkles .glow-star:nth-child(19) {
+    top:92%;
+    left:90%;
+    font-size:31px;
+    animation-delay:0.4s;
+}
+
+.background-sparkles .glow-star:nth-child(20) {
+    top:58%;
+    left:55%;
+    font-size:37px;
+    animation-delay:2.7s;
+}
+
+/* 빛나는 별 독립 반짝임 */
+@keyframes glowStarTwinkle {
+
+    0%, 100% {
+        opacity:0.15;
+        transform:scale(0.5) rotate(0deg);
+        filter:brightness(0.8);
+    }
+
+    25% {
+        opacity:1;
+        transform:scale(1.3) rotate(20deg);
+        filter:brightness(1.8);
+    }
+
+    50% {
+        opacity:0.35;
+        transform:scale(0.8) rotate(-15deg);
+        filter:brightness(1);
+    }
+
+    75% {
+        opacity:1;
+        transform:scale(1.5) rotate(25deg);
+        filter:brightness(2);
+    }
+}
+
+/* 로고 둥실둥실 + 좌우 흔들림 + 회전 */
+@keyframes logoFloatDance {
+
+    0% {
+        transform:translate(0, 0) rotate(0deg);
+    }
+
+    15% {
+        transform:translate(-8px, -12px) rotate(-5deg);
+    }
+
+    30% {
+        transform:translate(8px, -18px) rotate(5deg);
+    }
+
+    45% {
+        transform:translate(-6px, -10px) rotate(-7deg);
+    }
+
+    60% {
+        transform:translate(7px, -5px) rotate(7deg);
+    }
+
+    75% {
+        transform:translate(-5px, -14px) rotate(-4deg);
+    }
+
+    90% {
+        transform:translate(5px, -8px) rotate(4deg);
+    }
+
+    100% {
+        transform:translate(0, 0) rotate(0deg);
+    }
+}
+
+/* 로고 화이트 실버 광채 */
+@keyframes logoNeonPulse {
+    0%, 100% {
+        filter:
+            drop-shadow(0 8px 8px rgba(0,0,0,0.25))
+            drop-shadow(0 0 12px rgba(255,255,255,0.9))
+            drop-shadow(0 0 22px rgba(220,230,255,0.7));
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 8px 8px rgba(0,0,0,0.25))
+            drop-shadow(0 0 30px rgba(255,255,255,1))
+            drop-shadow(0 0 50px rgba(235,240,255,1));
+    }
+}
+
+/* 배경 네온 빛 번쩍임 효과 */
+@keyframes backgroundNeonFlash {
+    0%, 100% {
+        background-position: 0% 50%;
+        filter: brightness(1);
+    }
+    50% {
+        background-position: 100% 50%;
+        filter: brightness(1.12);
+    }
+}
+
+/* 배경 네온 빛 강조 */
+body {
+    animation:backgroundNeonFlash 3s ease-in-out infinite;
+}
+
+@keyframes backgroundNeonFlash {
+    0%, 100% {
+        background-color:#eaf8ff;
+    }
+    50% {
+        background-color:#b5e5ff;
+    }
+}
+
+/* 강렬한 네온 블루 배경 효과 */
+body {
+    background-image:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(0,150,255,0.75),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(0,80,255,0.65),
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #bfeaff 0%,
+            #eaf8ff 35%,
+            #fffbea 70%,
+            #fff1b8 100%
+        );
+
+    background-size:200% 200%;
+    animation:strongNeonFlash 3s ease-in-out infinite;
+}
+
+@keyframes strongNeonFlash {
+    0%, 100% {
+        background-position:0% 50%;
+    }
+    50% {
+        background-position:100% 50%;
+    }
 }

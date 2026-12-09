@@ -84,13 +84,14 @@ function analyze45Average(){
         setCount++;
         recommendText += 
         `
-        ${setCount}세트 :
-        ${lottoSet.map(num => 
-        `<span class="lotto-ball ball-${getBallColor(num)}">
-            ${String(num).padStart(2,"0")}
-            </span>`
-        ).join("")}
-        <br><br>
+        <div class="recommend-set">
+    <div class="recommend-set-title">${setCount}세트</div>
+    ${lottoSet.map(num => 
+    `<span class="lotto-ball ball-${getBallColor(num)}">
+        ${String(num).padStart(2,"0")}
+    </span>`
+    ).join("")}
+   </div>
         `;
     }
     tryCount++;
@@ -319,13 +320,14 @@ function analyzeAllAverageNumbers(){
             setCount++;
 
             recommendText += `
-            ${setCount}세트 :
-            ${lottoSet.map(num =>
-                `<span class="lotto-ball ball-${getBallColor(num)}">
-                    ${String(num).padStart(2,"0")}
-                </span>`
-            ).join("")}
-            <br><br>
+            <div class="recommend-set">
+    <div class="recommend-set-title">${setCount}세트</div>
+    ${lottoSet.map(num =>
+        `<span class="lotto-ball ball-${getBallColor(num)}">
+            ${String(num).padStart(2,"0")}
+        </span>`
+    ).join("")}
+    </div>
             `;
 
         }
@@ -478,13 +480,14 @@ function analyze45High(){
             setCount++;
             recommendText += 
             `
-            ${setCount}세트 :
-            ${lottoSet.map(num => 
-            `<span class="lotto-ball ball-${getBallColor(num)}">
-            ${String(num).padStart(2,"0")}
-            </span>`
-            ).join("")}
-            <br><br>
+            <div class="recommend-set">
+    <div class="recommend-set-title">${setCount}세트</div>
+    ${lottoSet.map(num => 
+    `<span class="lotto-ball ball-${getBallColor(num)}">
+        ${String(num).padStart(2,"0")}
+    </span>`
+    ).join("")}
+    </div>
             `;
         }
         tryCount++;
@@ -577,13 +580,14 @@ function analyze45Low(){
             setCount++;
             recommendText += 
            `
-           ${setCount}세트 :
-           ${lottoSet.map(num => 
-           `<span class="lotto-ball ball-${getBallColor(num)}">
-            ${String(num).padStart(2,"0")}
-            </span>`
-           ).join("")}
-           <br><br>
+           <div class="recommend-set">
+    <div class="recommend-set-title">${setCount}세트</div>
+    ${lottoSet.map(num => 
+    `<span class="lotto-ball ball-${getBallColor(num)}">
+        ${String(num).padStart(2,"0")}
+    </span>`
+    ).join("")}
+    </div>
            `;
         }
         tryCount++;
@@ -680,17 +684,16 @@ function analyzeAllLow(){
 
             recommendText += `
 
-                ${setCount}세트 :
+                <div class="recommend-set">
+    <div class="recommend-set-title">${setCount}세트</div>
 
-                ${lottoSet.map(num =>
+    ${lottoSet.map(num =>
+        `<span class="lotto-ball ball-${getBallColor(num)}">
+            ${String(num).padStart(2,"0")}
+        </span>`
+    ).join("")}
 
-                    `<span class="lotto-ball ball-${getBallColor(num)}">
-                        ${String(num).padStart(2,"0")}
-                    </span>`
-
-                ).join("")}
-
-                <br><br>
+    </div>
             `;
         }
 
@@ -901,13 +904,14 @@ function analyzeAllHigh(){
             setCount++;
 
             recommendText += `
-            ${setCount}세트 :
-            ${lottoSet.map(num =>
-                `<span class="lotto-ball ball-${getBallColor(num)}">
-                    ${String(num).padStart(2,"0")}
-                </span>`
-            ).join("")}
-            <br><br>
+            <div class="recommend-set">
+    <div class="recommend-set-title">${setCount}세트</div>
+    ${lottoSet.map(num =>
+        `<span class="lotto-ball ball-${getBallColor(num)}">
+            ${String(num).padStart(2,"0")}
+        </span>`
+    ).join("")}
+    </div>
             `;
 
         }
