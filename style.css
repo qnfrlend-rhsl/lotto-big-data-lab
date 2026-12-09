@@ -1569,3 +1569,23 @@ body {
         background-position:100% 50%;
     }
 }
+
+/* 추천 번호 세트 제목과 번호 세로 배치 */
+#recommendResult .recommend-set {
+    display:block;
+    text-align:center;
+}
+
+/* 세트 제목 */
+#recommendResult .recommend-set-title {
+    display:table;
+    width:auto;
+    min-width:0;
+    padding:0px 50px;
+    margin:0 auto 14px;
+}
+/* 번호 6개 표시 영역 */
+#recommendResult .recommend-set .lotto-ball {
+    display:inline-flex;
+    flex-shrink:0;
+}
