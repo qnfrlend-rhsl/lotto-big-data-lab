@@ -853,7 +853,7 @@ h1 {
 
 /* 추천 번호 공 간격 */
 #recommendResult .lotto-ball {
-    margin:4px;
+    margin:1px;
     vertical-align:middle;
 }
 
